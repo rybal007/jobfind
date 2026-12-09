@@ -9,6 +9,17 @@ const PROVIDERS = {
   himalayas: "https://himalayas.app/jobs/api?limit=50",
 };
 
+function makeJobId(source: string, seed: unknown): string {
+  const text = String(seed || "");
+  let hash = 2166136261;
+  for (let index = 0; index < text.length; index += 1) {
+    hash ^= text.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
+  }
+  const suffix = (hash >>> 0).toString(36);
+  return `${source}-${suffix}`;
+}
+
 async function fetchJson(url: string) {
   const response = await fetch(url, {
     headers: { Accept: "application/json", "User-Agent": "Job-Hiring-Finder" },
@@ -51,14 +62,14 @@ function salaryDetails(min?: number, max?: number, period?: string) {
 async function fetchRemoteOk(): Promise<Job[]> {
   const data = await fetchJson(PROVIDERS.remoteOk) as Array<Record<string, unknown>>;
   return data
-    .filter((job) => typeof job.id === "string")
+    .filter((job) => job.id !== undefined && job.id !== null)
     .map((job) => {
       const tags = Array.isArray(job.tags) ? job.tags.map(String).slice(0, 6) : [];
       const text = [job.position, job.location, job.description, ...tags].join(" ");
       const min = typeof job.salary_min === "number" ? job.salary_min : undefined;
       const max = typeof job.salary_max === "number" ? job.salary_max : undefined;
       return {
-        id: `remote-ok:${String(job.id)}`,
+        id: makeJobId("remote-ok", job.id),
         title: String(job.position || "Untitled role"),
         company: String(job.company || "Unknown company"),
         location: String(job.location || "Remote"),
@@ -82,7 +93,7 @@ async function fetchJobicy(): Promise<Job[]> {
     const min = typeof job.salaryMin === "number" ? job.salaryMin : undefined;
     const max = typeof job.salaryMax === "number" ? job.salaryMax : undefined;
     return {
-      id: `jobicy:${String(job.id)}`,
+      id: makeJobId("jobicy", job.id),
       title: String(job.jobTitle || "Untitled role"),
       company: String(job.companyName || "Unknown company"),
       location: String(job.jobGeo || "Remote"),
@@ -106,7 +117,7 @@ async function fetchArbeitnow(): Promise<Job[]> {
       const types = Array.isArray(job.job_types) ? job.job_types.map(String) : [];
       const text = [job.title, job.location, job.description, job.company_name, ...tags, ...types].join(" ");
       return {
-        id: `arbeitnow:${String(job.slug || job.url || job.title)}`,
+        id: makeJobId("arbeitnow", job.slug || job.url || job.title),
         title: String(job.title || "Untitled role"),
         company: String(job.company_name || "Unknown company"),
         location: String(job.location || "Remote"),
@@ -129,7 +140,7 @@ async function fetchHimalayas(): Promise<Job[]> {
     const min = typeof job.minSalary === "number" ? job.minSalary : undefined;
     const max = typeof job.maxSalary === "number" ? job.maxSalary : undefined;
     return {
-      id: `himalayas:${String(job.guid || job.applicationLink || job.title)}`,
+      id: makeJobId("himalayas", job.guid || job.applicationLink || job.title),
       title: String(job.title || "Untitled role"),
       company: String(job.companyName || "Unknown company"),
       location: restrictions.length ? restrictions.join(", ") : "Remote",
