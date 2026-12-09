@@ -1,8 +1,9 @@
-export function SearchBar() {
+export function SearchBar({ defaultValue = "" }: { defaultValue?: string }) {
   return (
-    <form className="flex gap-2">
+    <form method="get" className="flex gap-2">
       <input
-        name="query"
+        name="q"
+        defaultValue={defaultValue}
         placeholder="Job title, skills, or company"
         className="h-11 flex-1 rounded-md border border-zinc-300 px-4"
       />

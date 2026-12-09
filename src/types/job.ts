@@ -4,4 +4,8 @@ export type Job = {
   company: string;
   location: string;
   description: string;
+  url: string;
+  tags: string[];
+  date?: string;
+  salary?: string;
 };
