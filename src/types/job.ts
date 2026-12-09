@@ -8,4 +8,8 @@ export type Job = {
   tags: string[];
   date?: string;
   salary?: string;
+  salaryMin?: number;
+  salaryMax?: number;
+  workType: string[];
+  source?: string;
 };

@@ -1,4 +1,5 @@
 import { getJob } from "@/actions/jobs";
+import { BackButton } from "@/components/BackButton";
 import { SaveJobButton } from "@/components/SaveJobButton";
 
 export const instant = false;
@@ -48,13 +49,14 @@ export default async function JobDetailsPage({
 
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
+      <BackButton fallbackHref="/jobs" />
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_280px]">
         <article>
           <header className="border-b border-slate-200 pb-7">
             <p className="text-sm font-bold text-indigo-600">{job.company}</p>
             <h1 className="mt-2 text-balance text-3xl font-bold leading-tight text-slate-950 sm:text-4xl">{job.title}</h1>
             <p className="mt-3 text-base leading-7 text-slate-600">{job.location}</p>
-            {job.salary && <p className="mt-2 text-sm font-bold text-slate-800">Salary: {job.salary}</p>}
+            {job.salary && <p className="mt-2 text-sm font-bold text-slate-800">Rate: {job.salary}</p>}
           </header>
           {sections.length > 0 && (
             <div className="mt-8 max-w-prose text-[15px] leading-7 text-slate-700 sm:text-base sm:leading-8">

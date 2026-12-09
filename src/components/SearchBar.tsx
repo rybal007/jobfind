@@ -1,6 +1,15 @@
-export function SearchBar({ defaultValue = "" }: { defaultValue?: string }) {
+export function SearchBar({
+  defaultValue = "",
+  preservedParams = {},
+}: {
+  defaultValue?: string;
+  preservedParams?: Record<string, string | undefined>;
+}) {
   return (
     <form method="get" className="flex flex-col gap-3 sm:flex-row">
+      {Object.entries(preservedParams).map(([name, value]) =>
+        value ? <input key={name} type="hidden" name={name} value={value} /> : null,
+      )}
       <label className="sr-only" htmlFor="job-search">Search jobs</label>
       <input
         id="job-search"
