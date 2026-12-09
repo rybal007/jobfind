@@ -1,12 +1,12 @@
 export function FilterPanel() {
   return (
-    <aside className="rounded-lg border border-zinc-200 p-4">
-      <h2 className="font-semibold">Filters</h2>
-      <label className="mt-4 flex items-center gap-2 text-sm">
-        <input type="checkbox" /> Remote
+    <aside className="h-fit rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
+      <h2 className="font-bold text-slate-950">Filters</h2>
+      <label className="mt-4 flex items-center gap-3 text-sm font-medium text-slate-600">
+        <input type="checkbox" className="size-4 accent-indigo-600" /> Remote
       </label>
-      <label className="mt-3 flex items-center gap-2 text-sm">
-        <input type="checkbox" /> Full-time
+      <label className="mt-3 flex items-center gap-3 text-sm font-medium text-slate-600">
+        <input type="checkbox" className="size-4 accent-indigo-600" /> Full-time
       </label>
     </aside>
   );
