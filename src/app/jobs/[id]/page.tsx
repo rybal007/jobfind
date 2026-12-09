@@ -1,6 +1,7 @@
 import { getJob } from "@/actions/jobs";
 import { BackButton } from "@/components/BackButton";
 import { SaveJobButton } from "@/components/SaveJobButton";
+import { ApplyJobButton } from "@/components/ApplyJobButton";
 
 export const instant = false;
 
@@ -79,16 +80,23 @@ export default async function JobDetailsPage({
           <div className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm lg:sticky lg:top-24">
             <p className="text-sm font-bold text-slate-950">Ready to apply?</p>
             <p className="mt-2 text-sm leading-6 text-slate-600">Continue to the company listing to submit your application.</p>
-            <a
-              href={job.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-5 inline-flex w-full items-center justify-center rounded-lg bg-indigo-600 px-5 py-3 font-bold text-white shadow-sm transition hover:bg-indigo-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-            >
-              Apply on company site
-            </a>
+            <div className="mt-5">
+              <ApplyJobButton
+                jobId={job.id}
+                jobTitle={job.title}
+                company={job.company}
+                location={job.location}
+                jobUrl={job.url}
+              />
+            </div>
             <div className="mt-3">
-              <SaveJobButton jobId={job.id} />
+              <SaveJobButton
+                jobId={job.id}
+                jobTitle={job.title}
+                company={job.company}
+                location={job.location}
+                jobUrl={job.url}
+              />
             </div>
           </div>
         </aside>

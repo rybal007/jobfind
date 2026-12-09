@@ -39,7 +39,13 @@ export function JobCard({
         >
           View job <span aria-hidden="true">→</span>
         </Link>
-        <SaveJobButton jobId={id} compact />
+        <SaveJobButton
+          jobId={id}
+          jobTitle={title}
+          company={company}
+          location={location}
+          compact
+        />
       </div>
     </article>
   );
