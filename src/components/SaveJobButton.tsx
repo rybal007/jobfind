@@ -22,9 +22,11 @@ export function SaveJobButton({
   const [saved, setSaved] = useState(false);
   const [loggedIn, setLoggedIn] = useState(true);
   const [busy, setBusy] = useState(false);
+  const [saveError, setSaveError] = useState("");
 
   useEffect(() => {
     const syncSavedState = async () => {
+      setSaveError("");
       try {
         const supabase = getSupabaseBrowserClient();
         const { data: sessionData } = await supabase.auth.getSession();
@@ -52,6 +54,7 @@ export function SaveJobButton({
 
   const toggleSaved = async () => {
     if (busy) return;
+    setSaveError("");
     setBusy(true);
     try {
       const supabase = getSupabaseBrowserClient();
@@ -63,24 +66,42 @@ export function SaveJobButton({
       }
 
       if (saved) {
-        await supabase
+        const { error } = await supabase
           .from("saved_jobs")
           .delete()
           .eq("user_id", user.id)
           .eq("job_id", jobId);
+        if (error) throw error;
         setSaved(false);
       } else {
-        await supabase.from("saved_jobs").insert({
+        const { error } = await supabase.from("saved_jobs").upsert({
           user_id: user.id,
           job_id: jobId,
           job_title: jobTitle,
           company,
           location,
           job_url: jobUrl,
-        });
+        }, { onConflict: "user_id,job_id" });
+        if (error) throw error;
         setSaved(true);
       }
       window.dispatchEvent(new Event("saved-jobs-updated"));
+    } catch (error) {
+      const details = error as {
+        message?: string;
+        code?: string;
+        details?: string;
+        hint?: string;
+      };
+      const reason =
+        details.message ||
+        details.details ||
+        (error instanceof Error ? error.message : "Unable to update saved jobs.");
+      const extras = [details.code, details.details, details.hint]
+        .filter((value, index, values) => Boolean(value) && values.indexOf(value) === index)
+        .join(" · ");
+      setSaveError(extras ? `${reason} — ${extras}` : reason);
+      console.error("Failed to update saved job:", error);
     } finally {
       setBusy(false);
     }
@@ -100,6 +121,7 @@ export function SaveJobButton({
   }
 
   return (
+    <>
     <button
       type="button"
       onClick={toggleSaved}
@@ -113,5 +135,9 @@ export function SaveJobButton({
     >
       {saved ? "Saved" : "Save this job"}
     </button>
+    {saveError && (
+      <p className="mt-2 max-w-xs text-xs font-medium text-red-600">{saveError}</p>
+    )}
+    </>
   );
 }

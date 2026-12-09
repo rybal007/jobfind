@@ -7,12 +7,14 @@ export function JobCard({
   company,
   location,
   tags,
+  url,
 }: {
   id: string;
   title: string;
   company: string;
   location: string;
   tags: string[];
+  url?: string;
 }) {
   return (
     <article className="group relative rounded-lg border border-slate-200 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04)] transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-[0_12px_30px_rgba(15,23,42,0.08)]">
@@ -44,6 +46,7 @@ export function JobCard({
           jobTitle={title}
           company={company}
           location={location}
+          jobUrl={url}
           compact
         />
       </div>

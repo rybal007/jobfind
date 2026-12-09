@@ -27,6 +27,13 @@ create table if not exists public.applications (
 alter table public.saved_jobs enable row level security;
 alter table public.applications enable row level security;
 
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on table public.saved_jobs to authenticated;
+grant select, insert, update, delete on table public.applications to authenticated;
+
+drop policy if exists "Users manage their saved jobs" on public.saved_jobs;
+drop policy if exists "Users manage their applications" on public.applications;
+
 create policy "Users manage their saved jobs"
   on public.saved_jobs
   for all
